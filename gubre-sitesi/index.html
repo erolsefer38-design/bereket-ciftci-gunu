@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bereket Gübre Tedarik</title>
+<meta name="claude:search" content="Bereket Gübre'nin çiftçilere yönelik ücretsiz etkinliği Bereket Çiftçi Günü için kayıt sayfası. Pazar 27 Aralık 2026 saat 15:00'e kadar geri sayan sayaç, fuar standında çiftçilerle görüşen ekibin fotoğrafı, etkinlik programı, etkinlikte neler olacağı ve KVKK aydınlatma metni onaylı kayıt formu var. Her kayıt sayfanın veritabanına kaydedilir; formu gönderdikten sonra sıkça sorulan sorulara cevap veren bir sohbet yardımcısı açılır; sahibi kayıtların listesini sayfada görür. Yeşil tarla, buğday sarısı ve toprak tonlarında tarım temalı bir sayfa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8ef,#11160f);
+--ink:light-dark(#1b2117,#eef0e6);
+--mut:light-dark(#545c4c,#b5bcaa);
+--green:light-dark(#1f5a2e,#18401f);
+--green2:light-dark(#2e7a3e,#2a6a37);
+--wheat:light-dark(#efc75e,#d9b24f);
+--soil:light-dark(#5b3b22,#3d2817);
+--acc:#e2562b;
+--err:light-dark(#b3261e,#ff8a80);
+--card:light-dark(#ffffff,#1a2117);
+--line:light-dark(#e3dccb,#2c3527);
+--soft:light-dark(#eef6ea,#1f2d1b);
+--sky1:light-dark(#bfe3f2,#16243a);
+--sky2:light-dark(#fbe9bf,#2b2c3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,5.6vw,64px);font-weight:800}
+h2{font-size:clamp(32px,4vw,46px);font-weight:700}
+h3{font-size:24px;font-weight:700}
+p{margin:0 0 1em}
+a{color:inherit}
+svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mut);max-width:62ch}
+.note{font-size:13.5px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;font:600 17px Barlow,sans-serif;text-decoration:none;cursor:pointer}
+.btn.p{background:var(--acc);color:#fff}
+.btn.s{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--wheat);outline-offset:2px}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--green);color:#fff}
+header .in{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px "Barlow Condensed",sans-serif;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;padding:10px 12px;text-decoration:none;font-weight:500;border-radius:8px}
+nav a:hover{background:rgba(255,255,255,.12)}
+header .btn{min-height:42px;flex:none}
+@media(max-width:860px){nav{display:none}header .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--green);color:#fff;padding-bottom:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{color:#d9e8d4}
+.kicker{display:inline-block;font-weight:600;color:var(--wheat);letter-spacing:.04em;text-transform:uppercase;font-size:14.5px;margin-bottom:10px}
+.when{font:700 22px "Barlow Condensed",sans-serif;color:#fff;margin:4px 0 18px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px;margin:8px 0 6px}
+.cd div{background:rgba(0,0,0,.22);border-radius:14px;padding:14px 6px 10px;text-align:center}
+.cd b{display:block;font:800 clamp(40px,6vw,64px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--wheat)}
+.cd span{font-size:14px;color:#d9e8d4}
+.cdl{font-weight:600;margin:0}
+.cdl.end{color:var(--wheat)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 28px}
+.art{align-self:end;border-radius:18px 18px 0 0;overflow:hidden;line-height:0}
+.art svg{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.art{margin-inline:calc(-1*max(5vw,16px));border-radius:0}}
+
+/* strip */
+.strip{background:var(--wheat);color:#2a2410;padding-block:22px}
+.strip .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.strip b{display:block;font:800 28px "Barlow Condensed",sans-serif}
+@media(max-width:760px){.strip .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* photo */
+.photo figure{margin:0;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:1672/941}
+.photo figcaption{padding:14px 18px;color:var(--mut);font-size:15px}
+
+/* program */
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.prog{grid-template-columns:minmax(0,1fr)}}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--green2)}
+.tl li{position:relative;padding:0 0 22px 24px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--green2)}
+.tl time{font:700 21px "Barlow Condensed",sans-serif;color:var(--acc)}
+.tl h3{font-size:22px;margin:2px 0 4px}
+.tl p{color:var(--mut);margin:0}
+
+/* cards */
+.what{background:var(--soil);color:#f6efe3}
+.what .lead{color:#dccbb3}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:920px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:rgba(255,255,255,.07);border-radius:14px;padding:20px}
+.card svg{width:46px;height:46px;margin-bottom:10px}
+.card p{color:#dccbb3;margin:0}
+.tip{margin-top:24px;padding:16px 18px;border-radius:12px;background:var(--wheat);color:#2a2410}
+
+/* place */
+.place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.place{grid-template-columns:minmax(0,1fr)}}
+.contact{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.contact b{display:block;color:var(--green2);font-weight:600;font-size:14.5px}
+.contact span{font:700 22px "Barlow Condensed",sans-serif}
+
+/* form */
+.reg{background:var(--green);color:#fff}
+.reg .lead{color:#d9e8d4}
+.ogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.ogrid{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);color:var(--ink);border-radius:16px;padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+form .w{grid-column:1/-1}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600;margin:0 0 6px}
+select,input,textarea{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Barlow,sans-serif}
+input[aria-invalid=true]{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+.f{margin-bottom:16px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:500;margin:0 0 12px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin:2px 0 0;accent-color:var(--green2)}
+.chk.bad{color:var(--err)}
+.kvkk{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px;background:light-dark(#faf7ee,#151b12)}
+.kvkk summary{cursor:pointer;font-weight:600;min-height:32px}
+.kvkk .txt{max-height:280px;overflow:auto;font-size:14.5px;color:var(--mut);padding-top:8px}
+.kvkk .txt p{margin:0 0 .7em}
+.err{grid-column:1/-1;color:var(--err);font-weight:600;margin:0 0 12px;min-height:0}
+.msg{grid-column:1/-1;background:var(--soft);border-radius:12px;padding:16px;margin-top:14px}
+.msg[hidden]{display:none}
+.msg pre{white-space:pre-wrap;font:15px/1.5 Barlow,sans-serif;margin:8px 0 12px}
+.closed{grid-column:1/-1;background:var(--soft);border-radius:12px;padding:16px;margin-bottom:16px;font-weight:600}
+
+/* chat */
+.chat{grid-column:1/-1;margin-top:18px;background:var(--card);color:var(--ink);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.chat[hidden]{display:none}
+.chat h3{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Barlow,sans-serif;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--green2)}
+.log{display:flex;flex-direction:column;gap:10px;max-height:380px;overflow-y:auto;padding:4px}
+.bub{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;line-height:1.45}
+.bub.u{align-self:flex-end;background:var(--green2);color:#fff;border-bottom-right-radius:4px}
+.bub.a{align-self:flex-start;background:var(--soft);border-bottom-left-radius:4px}
+.bub.a small{display:block;color:var(--mut);font-size:12.5px;margin-top:4px}
+.bub.wait{color:var(--mut)}
+.ask{display:flex;gap:8px}
+.ask input{flex:1}
+.ask .btn{flex:none}
+
+/* admin */
+.adm{background:var(--card)}
+.adm .top{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between}
+.count{font:800 34px "Barlow Condensed",sans-serif;color:var(--green2)}
+.tw{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--mut);background:light-dark(#faf7ee,#151b12)}
+td.n{font-variant-numeric:tabular-nums}
+
+footer{background:#10160e;color:#b5bcaa;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a class="logo" href="#ust">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#efc75e"/><path d="M20 32V13" stroke="#1f5a2e" stroke-width="2.6" stroke-linecap="round"/><path d="M20 22c-6 0-9-4-9-9 6 0 9 4 9 9zM20 18c5 0 8-3 8-8-5 0-8 3-8 8z" fill="#1f5a2e"/></svg>
+      Bereket Gübre
+    </a>
+    <nav aria-label="Ana menü">
+      <a href="#stand">Biz kimiz?</a>
+      <a href="#program">Program</a>
+      <a href="#neler">Neler var?</a>
+      <a href="#yer">Yer</a>
+      <a href="#kayit">Kayıt</a>
+    </nav>
+    <a class="btn p" href="#kayit">Kayıt ol</a>
+  </div>
+</header>
+
+<section class="band hero" id="ust">
+  <div class="in">
+    <div>
+      <span class="kicker">Ücretsiz çiftçi buluşması</span>
+      <h1>Bereket Çiftçi Günü</h1>
+      <p class="when" id="when"></p>
+      <p class="lead">Kışlık ekimin ardından üst gübreleme dönemine hazırlanıyoruz. Toprak numunenizi getirin, ücretsiz analiz edelim; uzmanımızla tarlanıza göre gübre planı çıkaralım, çayımızı birlikte içelim.</p>
+      <p class="cdl" id="cdl">Etkinliğin başlamasına ve kayıtların kapanmasına:</p>
+      <div class="cd" id="cd" role="timer" aria-live="off">
+        <div><b id="cdD">0</b><span>gün</span></div>
+        <div><b id="cdH">00</b><span>saat</span></div>
+        <div><b id="cdM">00</b><span>dakika</span></div>
+        <div><b id="cdS">00</b><span>saniye</span></div>
+      </div>
+      <div class="acts">
+        <a class="btn p" href="#kayit" id="heroBtn">Yerimi ayır</a>
+        <a class="btn s" href="#program">Programa bak</a>
+      </div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 640 420" role="img" aria-label="Tarlada kurulmuş etkinlik çadırı, bayraklar ve gübre çuvalları">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+          <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc58a"/><stop offset="1" stop-color="#7fae6c"/></linearGradient>
+          <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c35c"/><stop offset="1" stop-color="#d3a93f"/></linearGradient>
+          <linearGradient id="soilg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5232"/><stop offset="1" stop-color="#5b3b22"/></linearGradient>
+          <linearGradient id="sackg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe3da"/></linearGradient>
+        </defs>
+        <rect width="640" height="420" fill="url(#sky)"/>
+        <circle cx="540" cy="76" r="40" fill="#ffd66b"/>
+        <circle cx="540" cy="76" r="58" fill="#ffd66b" opacity=".25"/>
+        <path d="M0 210 Q120 160 250 190 T520 170 T640 180 V420 H0Z" fill="#b8d6a5" opacity=".8"/>
+        <path d="M0 240 Q160 190 330 225 T640 210 V420 H0Z" fill="url(#h1)"/>
+        <path d="M0 280 Q200 250 380 275 T640 262 V420 H0Z" fill="url(#h2)"/>
+        <g stroke="#b88d2c" stroke-width="2.2" opacity=".75"><path d="M0 300 Q220 276 640 290"/><path d="M0 318 Q240 294 640 308"/></g>
+        <path d="M0 330 Q220 312 640 322 V420 H0Z" fill="url(#soilg)"/>
+        <g stroke="#4a2f1b" stroke-width="3" opacity=".6"><path d="M0 352 L640 344"/><path d="M0 376 L640 368"/><path d="M0 400 L640 392"/></g>
+        <!-- bunting -->
+        <path d="M20 70 Q170 120 320 80" stroke="#5b3b22" stroke-width="2" fill="none"/>
+        <g>
+          <path d="M40 78 l14 3 -4 18z" fill="#e2562b"/><path d="M80 90 l14 3 -6 18z" fill="#efc75e"/><path d="M122 98 l14 1 -7 18z" fill="#2e7a3e"/>
+          <path d="M165 101 l14 -1 -6 18z" fill="#e2562b"/><path d="M208 99 l14 -3 -4 18z" fill="#efc75e"/><path d="M250 93 l14 -4 -3 18z" fill="#2e7a3e"/><path d="M290 85 l13 -5 -1 18z" fill="#e2562b"/>
+        </g>
+        <!-- tent -->
+        <ellipse cx="300" cy="318" rx="190" ry="14" fill="#3d2817" opacity=".35"/>
+        <path d="M120 230 L300 140 L480 230 Z" fill="#e2562b"/>
+        <path d="M120 230 L300 140 L210 230 Z" fill="#f07a50"/>
+        <path d="M300 140 L390 230 L480 230 Z" fill="#c4441f"/>
+        <rect x="130" y="230" width="340" height="88" fill="#fbf8ef"/>
+        <g fill="#e2562b"><rect x="130" y="230" width="34" height="88"/><rect x="198" y="230" width="34" height="88"/><rect x="368" y="230" width="34" height="88"/><rect x="436" y="230" width="34" height="88"/></g>
+        <path d="M262 318 V258 Q300 236 338 258 V318Z" fill="#5b3b22"/>
+        <path d="M300 140 V112" stroke="#5b3b22" stroke-width="3"/><path d="M300 112 l26 8 -26 8z" fill="#1f5a2e"/>
+        <rect x="222" y="200" width="156" height="28" rx="4" fill="#1f5a2e"/>
+        <text x="300" y="220" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="19" fill="#efc75e">ÇİFTÇİ GÜNÜ</text>
+        <!-- sacks -->
+        <rect x="480" y="324" width="140" height="10" fill="#a77a48"/>
+        <g transform="translate(400 0)">
+          <path d="M90 324 q-4-30 4-46 h70 q8 16 4 46z" fill="url(#sackg)"/>
+          <rect x="102" y="292" width="54" height="18" rx="3" fill="#1f5a2e"/>
+          <text x="129" y="306" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13" fill="#efc75e">ÜRE 46</text>
+        </g>
+        <g transform="translate(460 0)">
+          <path d="M90 324 q-4-30 4-46 h70 q8 16 4 46z" fill="url(#sackg)"/>
+          <rect x="102" y="292" width="54" height="18" rx="3" fill="#5b3b22"/>
+          <text x="129" y="306" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13" fill="#fff">DAP</text>
+        </g>
+        <!-- people -->
+        <g fill="#1b2117">
+          <circle cx="70" cy="282" r="9"/><path d="M58 330 v-30 q0-10 12-10 q12 0 12 10 v30z"/>
+          <circle cx="96" cy="286" r="8" fill="#3d2817"/><path d="M85 330 v-26 q0-9 11-9 q11 0 11 9 v26z" fill="#2e7a3e"/>
+          <path d="M56 276 h28 l-4 -6 h-20z" fill="#e8b941"/>
+        </g>
+        <g stroke="#c7962e" stroke-width="3" stroke-linecap="round" fill="#e8b941">
+          <path d="M20 420 V300"/><ellipse cx="20" cy="292" rx="6" ry="14"/>
+          <path d="M620 420 V340"/><ellipse cx="620" cy="332" rx="6" ry="14"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="band strip">
+  <div class="in">
+    <div><b id="stDate">27 Aralık</b>Pazar, 15:00</div>
+    <div><b>Ücretsiz</b>katılım ve ikram</div>
+    <div><b>150 kişi</b>kontenjan</div>
+    <div><b>Ücretsiz</b>toprak analizi</div>
+  </div>
+</div>
+
+<section class="band photo" id="stand">
+  <div class="in">
+    <h2>Çiftçilerimiz standımızı ziyaret ediyor</h2>
+    <p class="lead">Fuarlarda ve köy buluşmalarında çiftçilerimizle bir aradayız. Çiftçi Günü'nde de ekibimizle tanışıp ürünlerimizi yakından görebilirsiniz.</p>
+    <figure>
+      <img src="stand.jpg" width="1672" height="941" loading="lazy" alt="Fuar standında bir satış temsilcisi, gübre çuvallarının önünde kasketli çiftçilerle sohbet ediyor">
+      <figcaption>Standımızda toprak düzenleyici ve gübre ürünlerimizi tanıtıyoruz.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="program">
+  <div class="in prog">
+    <div>
+      <h2>Program</h2>
+      <p class="lead">Yaklaşık üç saat sürecek. Gelmeden önce kayıt olun; çay, ikram ve analiz kitlerini kişi sayısına göre hazırlıyoruz.</p>
+      <p class="note">Saatler ve konular örnektir; kendi programınıza göre düzenleyin.</p>
+    </div>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<section class="band what" id="neler">
+  <div class="in">
+    <h2>Etkinlikte neler var?</h2>
+    <p class="lead">Bir öğleden sonrada hem toprağınızı tanıyın hem de sezonun gübresini uygun fiyatla ayırtın.</p>
+    <div class="cards" id="cards"></div>
+    <p class="tip"><b>Toprak numunesi nasıl alınır?</b> Tarlanın 8–10 farklı noktasından, 0–30 cm derinlikten birer avuç toprak alın, kovada karıştırın ve yaklaşık 1 kg'ını temiz bir poşete koyun. Poşetin üstüne adınızı ve tarlanın yerini yazın.</p>
+  </div>
+</section>
+
+<section class="band" id="yer">
+  <div class="in place">
+    <div>
+      <h2>Nerede?</h2>
+      <p class="lead">Etkinlik kapalı ve ısıtmalı salonda yapılacak. Köylerden toplu geliş için traktör ve minibüs park alanı var.</p>
+      <p class="note">Yer ve iletişim bilgileri örnektir.</p>
+    </div>
+    <ul class="contact">
+      <li><b>Yer</b><span>İlçe Kültür Merkezi, Büyük Salon</span></li>
+      <li><b>Tarih</b><span id="ctDate"></span></li>
+      <li><b>Bilgi ve WhatsApp</b><span>0 (555) 000 00 00</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band reg" id="kayit">
+  <div class="in ogrid">
+    <div>
+      <h2>Kayıt formu</h2>
+      <p class="lead">Formu doldurun, yeriniz ayrılsın. Kaydınızı sonradan aynı cihazdan açıp güncelleyebilirsiniz.</p>
+      <p class="lead" id="regState"></p>
+    </div>
+    <form id="form" novalidate>
+      <div class="closed" id="closed" hidden>Kayıtlar kapandı. Etkinlik başladı; yine de gelmek isterseniz kapıda kayıt yapabilirsiniz.</div>
+      <div class="f"><label for="fname">Ad soyad</label><input id="fname" name="fname" autocomplete="name" maxlength="80" required></div>
+      <div class="f"><label for="fphone">Telefon</label><input id="fphone" name="fphone" type="tel" autocomplete="tel" maxlength="20" placeholder="05xx xxx xx xx" required></div>
+      <div class="f"><label for="fplace">İl / ilçe / köy</label><input id="fplace" name="fplace" maxlength="80" required></div>
+      <div class="f"><label for="fcrop">Ana ürününüz</label><select id="fcrop" name="fcrop"></select></div>
+      <div class="f"><label for="farea">Arazi (dekar)</label><input id="farea" name="farea" type="number" min="0" max="100000" inputmode="numeric"></div>
+      <div class="f"><label for="fppl">Kaç kişi geleceksiniz?</label><select id="fppl" name="fppl"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <div class="w"><label class="chk"><input type="checkbox" id="fsample" name="fsample"> Toprak numunesi getireceğim (ücretsiz analiz için)</label></div>
+      <div class="f w"><label for="fmsg">Not</label><textarea id="fmsg" name="fmsg" rows="2" maxlength="500" placeholder="Sormak istediğiniz konu, ulaşım ihtiyacı..."></textarea></div>
+
+      <details class="kvkk">
+        <summary>KVKK Aydınlatma Metni (okumak için açın)</summary>
+        <div class="txt">
+          <p><b>Veri sorumlusu:</b> Bereket Gübre Tedarik (adres ve unvan örnektir).</p>
+          <p><b>İşlenen veriler:</b> Ad soyad, telefon, il/ilçe/köy, ekili ürün, arazi büyüklüğü, katılımcı sayısı, not ve onay kayıtlarınız.</p>
+          <p><b>Amaç:</b> Bereket Çiftçi Günü kaydınızı almak, kontenjan ve ikram planlamak, etkinlikle ilgili sizi aramak veya bilgilendirmek, toprak analizi sonucunu size iletmek. Ayrıca onay verirseniz kampanya ve duyurularımızı göndermek.</p>
+          <p><b>Hukuki sebep:</b> 6698 sayılı KVKK md. 5/2-c (sözleşmenin kurulması ve ifası) ve md. 5/2-f (meşru menfaat); ticari ileti için açık rızanız.</p>
+          <p><b>Aktarım:</b> Veriler, bu sayfayı barındıran hizmet sağlayıcının yurt dışındaki sunucularında saklanır. Kayıttan sonra açılan sohbet yardımcısına yazdığınız sorular, cevap üretilmesi için OpenAI'nin (ABD) sunucularına iletilir; kayıt bilgileriniz bu yardımcıya gönderilmez. Bunların dışında üçüncü kişilerle paylaşılmaz; yalnızca kanunen yetkili kurumlara, talep halinde aktarılır.</p>
+          <p><b>Saklama süresi:</b> Etkinlikten sonra en fazla 1 yıl; ticari ileti onayınızı geri alana kadar.</p>
+          <p><b>Haklarınız (md. 11):</b> Verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini veya silinmesini isteme, itiraz etme ve zararın giderilmesini talep etme. Başvuru için 0 (555) 000 00 00 numarasını arayabilir veya yazılı başvurabilirsiniz.</p>
+          <p class="note">Bu metin örnek bir şablondur; yayına almadan önce bir hukukçuya kontrol ettirin.</p>
+        </div>
+      </details>
+      <div class="w">
+        <label class="chk" id="kvkkL"><input type="checkbox" id="fkvkk" name="fkvkk" required> <span>KVKK Aydınlatma Metni'ni okudum; kişisel verilerimin etkinlik kaydı amacıyla işlenmesini ve yurt dışındaki sunucularda saklanmasını onaylıyorum. <b>(zorunlu)</b></span></label>
+        <label class="chk"><input type="checkbox" id="fiys" name="fiys"> <span>Kampanya ve duyurular için telefonla aranmayı, SMS ve WhatsApp ile ticari ileti almayı kabul ediyorum. (isteğe bağlı)</span></label>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="w"><button class="btn p" type="submit" id="send" style="width:100%">Kaydımı gönder</button></div>
+      <div class="msg" id="ok" hidden role="status"></div>
+      <div class="msg" id="fb" hidden role="status">
+        <b>Kaydınız buraya kaydedilemedi.</b> Bu sayfayı Claude'a giriş yapmadan veya kayıt yetkisi olmadan açmış olabilirsiniz. Aşağıdaki metni kopyalayıp 0 (555) 000 00 00 numarasına WhatsApp'tan gönderin, kaydınızı biz yapalım.
+        <pre id="out"></pre>
+        <button class="btn p" type="button" id="copy">Metni kopyala</button>
+      </div>
+    </form>
+    <div class="chat" id="chat" hidden aria-labelledby="chatH">
+      <h3 id="chatH">Aklınıza takılan bir şey var mı?</h3>
+      <p class="note" style="margin:0">Sık sorulan sorulara cevap veren yardımcımıza sorun. Kişisel bilgilerinizi (TC no, adres vb.) buraya yazmayın.</p>
+      <div class="chips" id="chips"></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <form class="ask" id="askF" style="padding:0;background:none;display:flex">
+        <label for="q" class="note" style="position:absolute;left:-9999px">Sorunuz</label>
+        <input id="q" name="q" maxlength="500" autocomplete="off" placeholder="Sorunuzu yazın...">
+        <button class="btn p" type="submit" id="askB">Sor</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band adm" id="kayitlar" hidden>
+  <div class="in">
+    <div class="top">
+      <h2>Gelen kayıtlar</h2>
+      <span class="count" id="cnt"></span>
+    </div>
+    <p class="note">Bu bölümü yalnızca sayfanın sahibi ve düzenleyicileri görür. Katılımcılar yalnızca kendi kayıtlarını görebilir.</p>
+    <div class="tw"><table><thead><tr><th>Kayıt zamanı</th><th>Ad soyad</th><th>Telefon</th><th>Yer</th><th>Ürün</th><th>Dekar</th><th>Kişi</th><th>Numune</th><th>Ticari ileti</th><th>Not</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <div><b>Bereket Gübre Tedarik</b><br>Çiftçinin gübresi, zamanında tarlada.</div>
+    <div>Bereket Çiftçi Günü · Ücretsiz katılım</div>
+    <div>© 2026 Bereket Gübre</div>
+  </div>
+</footer>
+
+<script>
+{
+// Etkinlik başlangıcı = kayıtların kapanışı (Türkiye saati)
+const HEDEF=new Date('2026-12-27T15:00:00+03:00');
+const KVKK_SURUM='aydinlatma-v2-2026-12';
+const PROG=[
+ ['15:00','Karşılama ve kayıt','Çay ikramı; toprak numunelerinin teslim alınması.'],
+ ['15:30','Açılış','Bereket Gübre ekibiyle tanışma ve sezon değerlendirmesi.'],
+ ['15:45','Hububatta üst gübreleme','Ziraat mühendisimiz anlatıyor: şubat–mart azot dozu, üre mi amonyum nitrat mı?'],
+ ['16:45','Toprak analizi ve soru-cevap','Numunesi alınan tarlalar için ilk sonuçlar ve tarlanıza özel öneriler.'],
+ ['17:30','Etkinliğe özel sipariş','Katılımcılara özel fiyatla sezon gübresini ayırtma; hasatta ödeme seçeneği.'],
+ ['18:00','Akşam yemeği','Birlikte yemek ve sohbet.']
+];
+const ICON={
+ soil:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30h36v12H6z" fill="#7a5232"/><path d="M24 30V12" stroke="#9cc58a" stroke-width="3" stroke-linecap="round"/><path d="M24 20c-6 0-9-4-9-9 6 0 9 4 9 9zM24 16c5 0 8-3 8-8-5 0-8 3-8 8z" fill="#9cc58a"/></svg>',
+ talk:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="24" rx="5" fill="#efc75e"/><path d="M14 32l-2 9 10-9z" fill="#efc75e"/><path d="M13 17h22M13 23h14" stroke="#5b3b22" stroke-width="3" stroke-linecap="round"/></svg>',
+ tag:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h18l18 18-16 16L8 26z" fill="#e2562b"/><circle cx="16" cy="18" r="4" fill="#fbf8ef"/></svg>',
+ tea:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 16h20l-3 26H17z" fill="#f4f5f0"/><path d="M15 24h18l-2 18H17z" fill="#c4441f"/><path d="M19 6c-2 3 2 4 0 7M25 6c-2 3 2 4 0 7" stroke="#efc75e" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'
+};
+const CARDS=[
+ ['soil','Ücretsiz toprak analizi','Numunenizi getirin; pH, organik madde, fosfor ve potasyum değerlerini ölçüp sonucu telefonunuza gönderelim.'],
+ ['talk','Uzman sunumu','Ziraat mühendisimiz bölgenin toprağına ve bu yılın yağışına göre gübreleme önerilerini anlatıyor.'],
+ ['tag','Etkinliğe özel fiyat','Etkinlikte verilen siparişlere özel indirim ve hasatta ödeme imkânı.'],
+ ['tea','Çay ve yemek','Karşılamada çay, akşam yemeği bizden. Kayıt olursanız sayınıza göre hazırlanırız.']
+];
+const CROPS=['Buğday / arpa','Mısır','Ayçiçeği','Pamuk','Sebze','Zeytin','Meyve bahçesi','Diğer'];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const dFmt=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'long',year:'numeric',weekday:'long',hour:'2-digit',minute:'2-digit'});
+$('when').textContent=dFmt.format(HEDEF);
+$('ctDate').textContent=dFmt.format(HEDEF);
+$('tl').innerHTML=PROG.map(([t,h,p])=>`<li><time>${t}</time><h3>${h}</h3><p>${p}</p></li>`).join('');
+$('cards').innerHTML=CARDS.map(([i,h,p])=>`<div class="card">${ICON[i]}<h3>${h}</h3><p>${p}</p></div>`).join('');
+$('fcrop').innerHTML=CROPS.map(c=>`<option>${c}</option>`).join('');
+
+// geri sayım
+let closed=false;
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+  const ms=HEDEF-Date.now();
+  if(ms<=0){
+    ['cdD','cdH','cdM','cdS'].forEach(i=>$(i).textContent=i==='cdD'?'0':'00');
+    if(!closed){
+      closed=true;
+      $('cdl').textContent='Kayıtlar kapandı, etkinlik başladı.';$('cdl').classList.add('end');
+      $('heroBtn').textContent='Kayıtlar kapandı';
+      $('closed').hidden=false;$('send').disabled=true;
+      $('regState').textContent='Kayıt süresi doldu.';
+    }
+    return;
+  }
+  const s=Math.floor(ms/1000);
+  $('cdD').textContent=Math.floor(s/86400);
+  $('cdH').textContent=pad(Math.floor(s%86400/3600));
+  $('cdM').textContent=pad(Math.floor(s%3600/60));
+  $('cdS').textContent=pad(s%60);
+  $('cd').setAttribute('aria-label',`${Math.floor(s/86400)} gün ${Math.floor(s%86400/3600)} saat ${Math.floor(s%3600/60)} dakika kaldı`);
+}
+tick();setInterval(tick,1000);
+
+// veritabanı
+const dbP=window.claude?.use?Promise.all([claude.use('db'),claude.use('user')]).catch(()=>[null,null]):Promise.resolve([null,null]);
+const withTimeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+let myId=null;
+
+dbP.then(async([db,user])=>{
+  if(!db||!user)return;
+  try{myId=await user.id()}catch{return}
+  // kendi kaydını yükle
+  try{
+    const snap=await db.doc('kayitlar/'+myId).get();
+    if(snap.exists){
+      const d=snap.data(), set=(i,v)=>{const e=$(i);if(e&&document.activeElement!==e&&!e.value&&v!=null)e.value=v};
+      set('fname',d.ad);set('fphone',d.telefon);set('fplace',d.yer);set('farea',d.dekar||'');set('fmsg',d.not);
+      if(d.urun)$('fcrop').value=d.urun; if(d.kisi)$('fppl').value=String(d.kisi);
+      $('fsample').checked=!!d.numune; $('fiys').checked=!!d.ticariIletiOnay;
+      $('regState').textContent='Kaydınız alınmış. Bilgilerinizi değiştirip yeniden gönderirseniz kaydınız güncellenir.';
+      $('send').textContent='Kaydımı güncelle';
+    }
+  }catch{}
+  // yönetici listesi (yalnızca okuma yetkisi olanlarda çalışır)
+  try{
+    db.collection('kayitlar').onSnapshot(qs=>{
+      const docs=qs.docs.map(x=>x.data()).sort((a,b)=>String(b.olusturma).localeCompare(String(a.olusturma)));
+      $('kayitlar').hidden=false;
+      const kisi=docs.reduce((t,d)=>t+(+d.kisi||1),0);
+      $('cnt').textContent=`${docs.length} kayıt · ${kisi} kişi`;
+      const tf=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+      $('rows').innerHTML=docs.length?docs.map(d=>`<tr><td>${esc(d.olusturma?tf.format(new Date(d.olusturma)):'')}</td><td>${esc(d.ad)}</td><td>${esc(d.telefon)}</td><td>${esc(d.yer)}</td><td>${esc(d.urun)}</td><td class="n">${esc(d.dekar||'')}</td><td class="n">${esc(d.kisi)}</td><td>${d.numune?'Evet':'—'}</td><td>${d.ticariIletiOnay?'Evet':'Hayır'}</td><td>${esc(d.not)}</td></tr>`).join(''):'<tr><td colspan="10">Henüz kayıt yok.</td></tr>';
+    },()=>{$('kayitlar').hidden=true});
+  }catch{}
+});
+
+// form
+const v=i=>$(i).value.trim();
+['fname','fphone','fplace'].forEach(i=>$(i).addEventListener('input',()=>$(i).removeAttribute('aria-invalid')));
+$('fkvkk').addEventListener('change',()=>$('kvkkL').classList.remove('bad'));
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  $('err').textContent='';$('ok').hidden=true;$('fb').hidden=true;
+  if(closed||Date.now()>=HEDEF){$('err').textContent='Kayıt süresi doldu.';return}
+  const miss=['fname','fphone','fplace'].filter(i=>!v(i));
+  const tel=v('fphone').replace(/\D/g,'');
+  if(v('fphone')&&(tel.length<10||tel.length>12))miss.push('fphone');
+  miss.forEach(i=>$(i).setAttribute('aria-invalid','true'));
+  if(miss.length){$('err').textContent=miss.includes('fphone')&&v('fphone')?'Telefon numarasını kontrol edin.':'Ad soyad, telefon ve il/ilçe/köy alanlarını doldurun.';$(miss[0]).focus();return}
+  if(!$('fkvkk').checked){$('kvkkL').classList.add('bad');$('err').textContent='Kaydınızı alabilmemiz için KVKK aydınlatma metnini onaylamanız gerekiyor.';$('fkvkk').focus();return}
+
+  const now=new Date().toISOString();
+  const rec={
+    ad:v('fname'),telefon:v('fphone'),yer:v('fplace'),urun:$('fcrop').value,
+    dekar:+v('farea')||0,kisi:+$('fppl').value,numune:$('fsample').checked,not:v('fmsg'),
+    kvkkOnay:true,kvkkMetinSurum:KVKK_SURUM,kvkkOnayZamani:now,
+    ticariIletiOnay:$('fiys').checked,ticariIletiZamani:now,
+    guncelleme:now
+  };
+  const btn=$('send'),label=btn.textContent;btn.disabled=true;btn.textContent='Gönderiliyor...';
+  let saved=false;
+  try{
+    const r=await withTimeout(dbP,10000);
+    const db=r&&r[0];
+    if(db&&myId){
+      const ref=db.doc('kayitlar/'+myId);
+      let first=now;
+      try{const s=await ref.get();if(s.exists&&s.data().olusturma)first=s.data().olusturma}catch{}
+      await withTimeout(ref.set({...rec,olusturma:first}).then(()=>{saved=true}),10000);
+    }
+  }catch{}
+  btn.disabled=closed;btn.textContent=saved?'Kaydımı güncelle':label;
+  if(saved){
+    $('ok').hidden=false;
+    $('ok').textContent=`Teşekkürler ${rec.ad}, kaydınız alındı. ${dFmt.format(HEDEF)} sizi bekliyoruz.`+(rec.numune?' Toprak numunenizi getirmeyi unutmayın.':'');
+    $('regState').textContent='Kaydınız alınmış. Bilgilerinizi değiştirip yeniden gönderirseniz kaydınız güncellenir.';
+    $('ok').scrollIntoView({block:'nearest'});
+  }else{
+    $('out').textContent=`Bereket Çiftçi Günü kaydı
+Ad soyad: ${rec.ad}
+Telefon: ${rec.telefon}
+Yer: ${rec.yer}
+Ürün: ${rec.urun} · ${rec.dekar||'-'} dekar
+Kişi sayısı: ${rec.kisi}
+Toprak numunesi: ${rec.numune?'Getireceğim':'Yok'}
+Not: ${rec.not||'-'}
+KVKK aydınlatma metni: Okudum, onaylıyorum
+Ticari ileti: ${rec.ticariIletiOnay?'Kabul ediyorum':'İstemiyorum'}`;
+    $('fb').hidden=false;$('fb').scrollIntoView({block:'nearest'});
+  }
+  openChat();
+});
+
+// SSS sohbet botu: önce /api/chat (Worker + OpenAI), olmazsa faq.json'dan hazır cevap
+let FAQ=[];
+const hist=[];
+fetch('faq.json').then(r=>r.ok?r.json():[]).then(d=>{FAQ=Array.isArray(d)?d:[];
+  $('chips').innerHTML=FAQ.slice(0,6).map((f,i)=>`<button class="chip" type="button" data-i="${i}">${esc(f.s)}</button>`).join('');
+}).catch(()=>{});
+function openChat(){
+  if(!$('chat').hidden)return;
+  $('chat').hidden=false;
+  if(!hist.length)bubble('a','Kaydınız için teşekkürler! Etkinlikle ilgili merak ettiğiniz her şeyi sorabilirsiniz.');
+}
+function bubble(who,text,note){
+  const b=document.createElement('div');b.className='bub '+who;b.textContent=text;
+  if(note){const s=document.createElement('small');s.textContent=note;b.append(s)}
+  $('log').append(b);$('log').scrollTop=$('log').scrollHeight;return b;
+}
+const norm=s=>s.toLocaleLowerCase('tr-TR');
+function localAnswer(q){
+  const t=norm(q);let best=null,score=0;
+  for(const f of FAQ){const sc=(f.k||[]).filter(k=>t.includes(norm(k))).length;if(sc>score){score=sc;best=f}}
+  return best?best.c:'Bu soruya hazır bir cevabım yok. Ekibimize 0 (555) 000 00 00 numarasından ulaşabilirsiniz.';
+}
+let busy=false;
+async function ask(q){
+  q=q.trim().slice(0,500);if(!q||busy)return;
+  busy=true;$('askB').disabled=true;
+  bubble('u',q);hist.push({role:'user',content:q});
+  const w=bubble('a wait','Yazıyor...');
+  let answer=null,note=null;
+  try{
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+    const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist.slice(-8)}),signal:ctl.signal});
+    clearTimeout(tm);
+    const d=await r.json().catch(()=>null);
+    if(r.ok&&d?.answer)answer=d.answer;
+    else if(r.status===429&&d?.error)answer=d.error;
+  }catch{}
+  if(!answer){answer=localAnswer(q);note='Hazır cevap'}
+  w.remove();bubble('a',answer,note);
+  hist.push({role:'assistant',content:answer});
+  busy=false;$('askB').disabled=false;
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)ask(FAQ[+b.dataset.i].s)});
+$('askF').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value;$('q').value='';ask(q);$('q').focus()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='Kopyalandı'}catch{$('copy').textContent='Kopyalanamadı, metni seçip kopyalayın'}});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

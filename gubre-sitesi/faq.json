@@ -1,0 +1,12 @@
+[
+  {"s": "Etkinlik ne zaman ve nerede?", "c": "Bereket Çiftçi Günü 27 Aralık 2026 Pazar, saat 15:00'te İlçe Kültür Merkezi Büyük Salon'da başlıyor (yer örnektir). Yaklaşık üç saat sürüyor.", "k": ["ne zaman", "saat", "tarih", "nerede", "yer", "adres", "salon"]},
+  {"s": "Katılım ücretli mi?", "c": "Hayır, katılım, ikram ve toprak analizi ücretsiz.", "k": ["ücret", "para", "bedava", "ücretsiz", "fiyat"]},
+  {"s": "Kayıt olmadan gelebilir miyim?", "c": "Gelebilirsiniz ama kontenjan 150 kişi. Kayıt olursanız yeriniz ve ikramınız ayrılır. Kayıtlar etkinlik başlayınca (Pazar 15:00) kapanır, sonrasında kapıda kayıt yapılır.", "k": ["kayıt", "kayitsiz", "kapı", "kontenjan", "yer var"]},
+  {"s": "Kaydımı nasıl değiştiririm?", "c": "Aynı cihazdan sayfayı açıp formu yeniden gönderin; kaydınız güncellenir. Ya da 0 (555) 000 00 00 numarasını arayın.", "k": ["değiştir", "güncelle", "iptal", "vazgeç"]},
+  {"s": "Toprak numunesini nasıl alırım?", "c": "Tarlanın 8-10 farklı noktasından 0-30 cm derinlikten birer avuç toprak alın, kovada karıştırın, yaklaşık 1 kg'ını temiz bir poşete koyun. Poşete adınızı ve tarlanın yerini yazın.", "k": ["numune", "toprak", "örnek", "analiz", "poşet"]},
+  {"s": "Analiz sonucu ne zaman gelir?", "c": "İlk değerler etkinlikte konuşulur; tam sonuç birkaç gün içinde telefonunuza gönderilir.", "k": ["sonuç", "analiz", "ne zaman gelir"]},
+  {"s": "Yanımda kaç kişi getirebilirim?", "c": "Formda en fazla 5 kişi seçebilirsiniz. Daha kalabalık gruplar (kooperatif, köy) için bizi arayın.", "k": ["kaç kişi", "aile", "arkadaş", "grup", "kooperatif"]},
+  {"s": "Ulaşım ve park var mı?", "c": "Salonun yanında traktör ve minibüs için park alanı var. Köylerden toplu geliş için önceden haber verirseniz yardımcı oluruz.", "k": ["ulaşım", "park", "traktör", "minibüs", "servis"]},
+  {"s": "Etkinlikte gübre satılıyor mu?", "c": "Evet, etkinliğe özel fiyatla sezon gübresini ayırtabilirsiniz; hasatta ödeme seçeneği de var.", "k": ["satış", "sipariş", "indirim", "gübre al", "hasatta ödeme", "taksit"]},
+  {"s": "Kişisel verilerim ne olacak?", "c": "Kayıt bilgileriniz yalnızca etkinlik için kullanılır. Ayrıntılar kayıt formundaki KVKK Aydınlatma Metni'nde.", "k": ["kvkk", "veri", "kişisel", "gizlilik", "sil"]}
+]
