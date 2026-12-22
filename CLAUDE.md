@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The workspace has one project, `gubre-sitesi/`. It is a single-page event registration site, "Bereket Çiftçi Günü", a free farmer event run by the fertilizer company "Bereket Gübre Tedarik". All site text is in Turkish (`lang="tr"`), so keep new user-facing copy in Turkish.
 
-The site is `gubre-sitesi/index.html` (inline CSS, inline SVG and inline JS) plus one image, `gubre-sitesi/stand.jpg` (the "Çiftçilerimiz standımızı ziyaret ediyor" section, `#stand`). When republishing the artifact, send both files. There is no build step, package manager, linter or test suite, and the folder is not a git repository. The only external dependency is Google Fonts (Barlow and Barlow Condensed).
+The site is `gubre-sitesi/index.html` (inline CSS, inline SVG and inline JS) plus one image, `gubre-sitesi/stand.jpg` (the "Çiftçilerimiz standımızı ziyaret ediyor" section, `#stand`). When republishing the artifact, send both files. There is no build step, linter or test suite. The workspace root is a git repository, pushed to the public GitHub repo `erolsefer38-design/bereket-ciftci-gunu` (branch `main`); `.env` is gitignored and must never be committed. Git and gh were installed via winget, so in an old shell call them as `C:\Program Files\Git\cmd\git.exe` and `C:\Program Files\GitHub CLI\gh.exe`. The only external dependency is Google Fonts (Barlow and Barlow Condensed).
 
 It is hosted as a Claude artifact (slug `a969a4ed-f5cd-4614-844b-21a497e34a14`) that declares the `db` and `user` capabilities. Opened as a local file, the database is absent and the form falls back to copyable text.
 
